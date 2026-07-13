@@ -2,8 +2,12 @@
 <html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analisis diario de derivados — A.L.I.E.</title>
-<meta name="description" content="Analisis diario de liquidaciones, open interest y funding de BTC y ETH, agregado de Binance, OKX y BitMEX. Gratis.">
+<title>Programa de referidos — A.L.I.E. Agency</title>
+<meta name="description" content="Gana el 30% de comision por cada negocio que recomiendes. Tu recomendado recibe 10% de descuento. Sin limite.">
+<meta property="og:title" content="Programa de referidos — A.L.I.E. Agency">
+<meta property="og:description" content="Gana el 30% de comision por cada negocio que recomiendes. Tu recomendado recibe 10% de descuento. Sin limite.">
+<meta property="og:type" content="website">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--fondo:#080B12;--panel:#111823;--panel2:#0C121B;--linea:#1E2836;
@@ -11,6 +15,9 @@
   --acento:#5B8DEF;--acento2:#00E0B8;--calido:#F0A830}
 body{background:var(--fondo);color:var(--tinta);line-height:1.6;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+nav,.hero,section,footer{position:relative;z-index:1}
+.hero{background:transparent!important}
 .mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
 .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
 a{color:var(--acento);text-decoration:none}a:hover{text-decoration:underline}
@@ -99,39 +106,88 @@ h2{font-size:27px;font-weight:800;margin-bottom:12px;letter-spacing:-.015em;text
 .dir{font-size:12px;word-break:break-all;color:var(--tenue);background:var(--panel2);
   padding:10px 13px;border-radius:7px;border:1px solid var(--linea);margin-top:10px}
 
+/* Referidos */
+.refi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:8px}
+.refc{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:26px;text-align:center}
+.refc .big{font-size:44px;font-weight:800;color:var(--acento2);letter-spacing:-.03em}
+.refc h3{font-size:15px;margin:6px 0 4px}.refc p{font-size:13.5px;color:var(--suave)}
+.reftab{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
+.reftab th,.reftab td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--linea)}
+.reftab th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue)}
+.reftab td.n{text-align:right;font-weight:700;color:var(--acento2);font-family:ui-monospace,monospace}
+
+/* Blog */
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.post{background:var(--panel);border:1px solid var(--linea);border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;transition:border-color .2s}
+.post:hover{border-color:var(--acento)}
+.post .im{height:150px;background:var(--panel2);overflow:hidden}
+.post .im img{width:100%;height:100%;object-fit:cover;display:block}
+.post .bd{padding:20px;flex:1;display:flex;flex-direction:column}
+.post .cat{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acento2);font-weight:700;margin-bottom:8px}
+.post h3{font-size:17px;margin-bottom:8px;line-height:1.3}
+.post p{font-size:14px;color:var(--suave);flex:1}
+.post .meta{font-size:12px;color:var(--tenue);margin-top:14px}
+.articulo{max-width:720px;margin:0 auto}
+.articulo h1{font-size:clamp(28px,4.5vw,40px);margin-bottom:14px}
+.articulo .meta{color:var(--tenue);font-size:14px;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--linea)}
+.articulo h2{font-size:24px;margin:32px 0 12px}.articulo h3{font-size:19px;margin:24px 0 10px}
+.articulo p{margin-bottom:16px;font-size:16px;color:var(--tinta)}
+.articulo ul,.articulo ol{margin:0 0 16px 24px;color:var(--tinta)}
+.articulo li{margin-bottom:6px}
+.articulo img{max-width:100%;border-radius:10px;margin:20px 0}
+.articulo code{background:var(--panel);padding:2px 6px;border-radius:4px;font-size:14px}
+.patro{background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--linea);
+  border-radius:12px;padding:24px;margin:30px 0;text-align:center}
+.patro .lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--calido);font-weight:700;margin-bottom:8px}
+.patro p{font-size:15px;color:var(--suave);margin-bottom:14px}
+
 footer{padding:36px 0;font-size:13px;color:var(--tenue);line-height:1.8}
 footer a{color:var(--suave)}
 </style>
 </head><body>
+
 <nav><div class="wrap">
   <a href="index.html" class="marca">A.L.I.E.<span>·</span>Agency</a>
   <ul>
     <li><a href="index.html">Inicio</a></li>
     <li><a href="planes.html">Planes</a></li>
-    <li><a href="mercado.html" style="color:var(--tinta)">Analisis</a></li>
+    <li><a href="blog/index.html">Blog</a></li>
+    <li><a href="referidos.html" style="color:var(--tinta)">Referidos</a></li>
     <li><a href="mailto:automationalie@gmail.com" class="nav-cta">Contactar</a></li>
   </ul>
 </div></nav>
 
 <div class="hero"><div class="wrap">
-  <div class="eyebrow">Analisis · 2026-07-13</div>
-  <h1>Largos de BTC purgados 5.4 a 1 en 24h.</h1>
-  <p class="lede">Ademas de construir webs, analizo el mercado de derivados cripto cada dia:
-     liquidaciones, open interest y funding, agregados de Binance, OKX y BitMEX.
-     Gratis en <a href="https://t.me/automationalie">Telegram</a>.</p>
-</div></div>
-<section><div class="wrap">
-  <div class="cifras">
-    <div class="cifra"><div class="k">Largos 24h</div><div class="v rojo mono">37.1M$</div></div>
-    <div class="cifra"><div class="k">Cortos 24h</div><div class="v verde mono">6.9M$</div></div>
-    <div class="cifra"><div class="k">Total 7d</div><div class="v mono">195.6M$</div></div>
-    <div class="cifra"><div class="k">Mayor cascada</div><div class="v mono">22.4M$</div></div>
+  <div class="eyebrow">Programa de referidos</div>
+  <h1>Gana dinero recomendando webs.</h1>
+  <p class="lede">Por cada negocio que me traigas y contrate, ganas el
+     <strong>30%</strong> de su pago. Tu recomendado recibe un <strong>10%
+     de descuento</strong>. Simple y para siempre.</p>
+  <div class="acciones">
+    <a href="mailto:automationalie@gmail.com?subject=Quiero ser afiliado" class="boton">Quiero mi codigo de afiliado</a>
   </div>
-  <div class="grafico"><img src="img/2026-07-13-BTC.png" alt="Liquidaciones BTC 2026-07-13"></div>
-  <p class="sub" style="margin-top:24px">Esto es analisis de datos, no asesoramiento
-     financiero. Los criptoactivos no estan regulados: puedes perder todo lo invertido.
-     Lo genera una IA.</p>
-  <a href="https://t.me/automationalie" class="boton">Recibirlo cada dia, gratis</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Lo que ganas por cada plan</h2>
+  <p class="sub">Comision fija por cada negocio que contrate gracias a ti.</p>
+  <table class="reftab">
+    <thead><tr><th>Plan que contrata tu recomendado</th><th style="text-align:right">Tu comision</th></tr></thead>
+    <tbody><tr><td>Basico (500€)</td><td class="n">150€</td></tr>
+<tr><td>Pro (1500€)</td><td class="n">450€</td></tr>
+<tr><td>Enterprise (3000€)</td><td class="n">900€</td></tr></tbody>
+  </table>
+  <p class="sub" style="margin-top:24px">Tambien ganas comision si tu recomendado mejora
+     de plan mas adelante. Los pagos se hacen por transferencia o en cripto, tu eliges.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta-box">
+    <h3>Empieza a recomendar hoy</h3>
+    <p>Te doy un codigo unico. Cada negocio que llegue con el, cuenta para ti.</p>
+    <a href="mailto:automationalie@gmail.com?subject=Codigo de afiliado" class="boton">Pedir mi codigo</a>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
