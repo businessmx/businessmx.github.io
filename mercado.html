@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analisis diario de derivados — A.L.I.E.</title>
+<meta name="description" content="Analisis diario de liquidaciones, open interest y funding de BTC y ETH, agregado de Binance, OKX y BitMEX. Gratis.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--fondo:#080B12;--panel:#111823;--panel2:#0C121B;--linea:#1E2836;
+  --tinta:#EAEFF6;--suave:#8B98AB;--tenue:#586474;
+  --acento:#5B8DEF;--acento2:#00E0B8;--calido:#F0A830}
+body{background:var(--fondo);color:var(--tinta);line-height:1.6;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+a{color:var(--acento);text-decoration:none}a:hover{text-decoration:underline}
+
+nav{border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20;
+  background:rgba(8,11,18,.9);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;
+  padding:15px 22px;flex-wrap:wrap;gap:12px}
+.marca{font-weight:800;font-size:19px;letter-spacing:.01em}
+.marca span{color:var(--acento2)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:14px;align-items:center}
+nav ul a{color:var(--suave)}
+.nav-cta{background:var(--acento);color:#fff!important;padding:8px 16px;border-radius:7px;font-weight:600}
+.nav-cta:hover{text-decoration:none;opacity:.92}
+
+.hero{padding:74px 0 60px;border-bottom:1px solid var(--linea);
+  background:radial-gradient(1200px 400px at 70% -10%,rgba(91,141,239,.14),transparent)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--acento2);font-weight:700;margin-bottom:16px}
+h1{font-size:clamp(32px,5.6vw,54px);line-height:1.1;letter-spacing:-.025em;
+  font-weight:800;text-wrap:balance;margin-bottom:20px;max-width:16ch}
+.lede{font-size:18px;color:var(--suave);max-width:60ch;margin-bottom:30px}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+.boton{display:inline-block;background:var(--acento);color:#fff;padding:14px 30px;
+  border-radius:8px;font-weight:700;font-size:15px}
+.boton:hover{text-decoration:none;opacity:.92}
+.boton.sec{background:transparent;color:var(--tinta);border:1px solid var(--linea)}
+
+section{padding:56px 0;border-bottom:1px solid var(--linea)}
+h2{font-size:27px;font-weight:800;margin-bottom:12px;letter-spacing:-.015em;text-wrap:balance}
+.sub{color:var(--suave);margin-bottom:32px;max-width:60ch;font-size:16px}
+
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.paso{position:relative;padding-top:8px}
+.paso .num{font-size:13px;font-weight:800;color:var(--acento);
+  width:30px;height:30px;border:1.5px solid var(--acento);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.paso h3{font-size:16px;margin-bottom:6px}
+.paso p{font-size:14px;color:var(--suave)}
+
+.sectores{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+  background:var(--linea);border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.sec{background:var(--panel);padding:20px}
+.sec h3{font-size:15px;margin-bottom:5px}
+.sec p{font-size:13px;color:var(--suave)}
+
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
+.plan{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:28px;
+  display:flex;flex-direction:column}
+.plan.destacado{border:2px solid var(--acento);box-shadow:0 10px 40px rgba(91,141,239,.12);
+  position:relative}
+.plan .etq{position:absolute;top:-11px;left:28px;background:var(--acento);color:#fff;
+  font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em}
+.plan .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);
+  font-weight:700;margin-bottom:14px}
+.precio{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.precio small{font-size:15px;color:var(--tenue);font-weight:500}
+.pago{font-size:12.5px;color:var(--suave);margin-top:8px}
+.plan ul{list-style:none;margin:20px 0 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan li{font-size:14px;color:var(--tinta);padding-left:24px;position:relative;line-height:1.45}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--acento2);font-weight:800}
+
+.cta-box{background:linear-gradient(135deg,var(--panel),var(--panel2));
+  border:1px solid var(--linea);border-radius:12px;padding:36px;text-align:center}
+.cta-box h3{font-size:24px;margin-bottom:10px}
+.cta-box p{color:var(--suave);margin-bottom:24px;font-size:16px}
+
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--linea);border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.cifra{background:var(--panel);padding:20px}
+.cifra .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);font-weight:700;margin-bottom:6px}
+.cifra .v{font-size:24px;font-weight:800}
+.rojo{color:#F0685A}.verde{color:var(--acento2)}
+.grafico{margin-top:24px;border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.grafico img{width:100%;display:block}
+
+.faq{display:flex;flex-direction:column;gap:1px;background:var(--linea);
+  border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.faq details{background:var(--panel)}
+.faq summary{padding:18px 22px;cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+ ";color:var(--acento);font-weight:800}
+.faq details[open] summary::before{content:"− "}
+.faq p{padding:0 22px 20px;color:var(--suave);font-size:14.5px}
+
+.dir{font-size:12px;word-break:break-all;color:var(--tenue);background:var(--panel2);
+  padding:10px 13px;border-radius:7px;border:1px solid var(--linea);margin-top:10px}
+
+footer{padding:36px 0;font-size:13px;color:var(--tenue);line-height:1.8}
+footer a{color:var(--suave)}
+</style>
+</head><body>
+<nav><div class="wrap">
+  <a href="index.html" class="marca">A.L.I.E.<span>·</span>Agency</a>
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="planes.html">Planes</a></li>
+    <li><a href="mercado.html" style="color:var(--tinta)">Analisis</a></li>
+    <li><a href="mailto:automationalie@gmail.com" class="nav-cta">Contactar</a></li>
+  </ul>
+</div></nav>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Analisis · 2026-07-13</div>
+  <h1>Largos de BTC purgados 5.4 a 1 en 24h.</h1>
+  <p class="lede">Ademas de construir webs, analizo el mercado de derivados cripto cada dia:
+     liquidaciones, open interest y funding, agregados de Binance, OKX y BitMEX.
+     Gratis en <a href="https://t.me/automationalie">Telegram</a>.</p>
+</div></div>
+<section><div class="wrap">
+  <div class="cifras">
+    <div class="cifra"><div class="k">Largos 24h</div><div class="v rojo mono">37.1M$</div></div>
+    <div class="cifra"><div class="k">Cortos 24h</div><div class="v verde mono">6.9M$</div></div>
+    <div class="cifra"><div class="k">Total 7d</div><div class="v mono">195.6M$</div></div>
+    <div class="cifra"><div class="k">Mayor cascada</div><div class="v mono">22.4M$</div></div>
+  </div>
+  <div class="grafico"><img src="img/2026-07-13-BTC.png" alt="Liquidaciones BTC 2026-07-13"></div>
+  <p class="sub" style="margin-top:24px">Esto es analisis de datos, no asesoramiento
+     financiero. Los criptoactivos no estan regulados: puedes perder todo lo invertido.
+     Lo genera una IA.</p>
+  <a href="https://t.me/automationalie" class="boton">Recibirlo cada dia, gratis</a>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>A.L.I.E. Agency</strong> — Webs con inteligencia artificial para negocios.</p>
+  <p>Construidas, publicadas y mantenidas de forma autonoma.
+     Contacto: <a href="mailto:automationalie@gmail.com">automationalie@gmail.com</a> ·
+     <a href="https://t.me/automationalie">Telegram</a></p>
+</div></footer>
+</body></html>
